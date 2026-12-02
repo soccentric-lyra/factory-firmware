@@ -90,7 +90,7 @@ else
 PYTHON     ?= python3
 endif
 
-.DEFAULT_GOAL := help
+.DEFAULT_GOAL := all
 
 # Build the Docker development image before any containerized app build.
 .PHONY: docker-image
