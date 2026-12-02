@@ -92,6 +92,11 @@ endif
 
 .DEFAULT_GOAL := help
 
+# Build the Docker development image before any containerized app build.
+.PHONY: docker-image
+docker-image: ## Build the Docker image used for firmware builds
+	@$(DEV) build
+
 .PHONY: all build configure clean rebuild lint lint-strict format docs \
         docs-check flash erase-all reset debug gdbserver serial probe size \
         image test help
@@ -100,7 +105,7 @@ all: build
 
 # Reconfigure when the build directory is new or the build type changed;
 # otherwise let Ninja's own dependency tracking decide what to rebuild.
-configure:
+configure: docker-image
 	@if ! grep -qx "CMAKE_BUILD_TYPE:STRING=$(BUILD_TYPE)" $(BUILD_DIR)/CMakeCache.txt 2>/dev/null; then \
 		echo "Configuring $(BUILD_TYPE) build in $(BUILD_DIR)/"; \
 		$(DEV) run cmake -S /work -B /work/$(BUILD_DIR) -G Ninja -DCMAKE_BUILD_TYPE=$(BUILD_TYPE); \
