@@ -38,6 +38,7 @@ RUN apt-get update \
         picocom \
         git \
         python3 \
+        build-essential \
         ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 

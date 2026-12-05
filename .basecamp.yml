@@ -9,7 +9,7 @@ stages:
   - name: build
     run: make build
   - name: test
-    run: make test
+    run: make docker-test
   - name: lint
     run: make lint
     allow_failure: true

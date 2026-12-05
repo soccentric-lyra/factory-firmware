@@ -239,3 +239,8 @@ setup: docker-install ## Prepare host: Docker access, buildx, emulation (no sudo
 docker-install: ## Verify Docker is installed and usable without sudo
 	@command -v docker >/dev/null 2>&1 || { echo "ERROR: Docker is not installed. Ask an admin to install it and add $$(id -un) to the docker group."; exit 1; }
 	@docker info >/dev/null 2>&1 || { echo "ERROR: cannot reach the Docker daemon as $$(id -un). Add this user to the docker group."; exit 1; }
+
+.PHONY: docker-test
+docker-test: docker-install ## Run `make test` inside the dev image (no host compiler)
+	bash scripts/docker-dev.sh build
+	bash scripts/docker-dev.sh run make test
