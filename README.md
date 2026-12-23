@@ -1,6 +1,6 @@
 # factory-firmware
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
 [![Target: STM32F767ZI](https://img.shields.io/badge/target-STM32F767ZI-informational.svg)](docs/ARCHITECTURE.md)
 [![Version](https://img.shields.io/badge/version-0.1.0-success.svg)](CHANGELOG.md)
 
@@ -183,8 +183,12 @@ documented once in its header. `make docs` renders them into
 
 ## License
 
-Released under the [MIT License](LICENSE) © 2026 Sandesh Ghimire. You are
-free to use, modify and ship it in your own products.
+Dual licensed.
+
+- **AGPL-3.0-only:** free for personal use, education, research and prototyping. You can also ship it if you publish your source as the [AGPL](LICENSE) requires.
+- **Production license:** for products that keep their source closed, contact info@soccentric.com.
+
+Third-party code in this repository keeps its own license.
 
 Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), fork the
 repository, make your change on a branch and open a pull request. Bug
