@@ -243,3 +243,8 @@ docker-install: ## Install Docker if missing, add the user to docker group, veri
 docker-test: docker-install ## Run `make test` inside the dev image (no host compiler)
 	bash scripts/docker-dev.sh ensure-image
 	bash scripts/docker-dev.sh run make test
+
+# Standard fleet target: run the same stages as .basecamp.yml locally.
+.PHONY: ci
+ci: ## Run the Basecamp pipeline stages locally (setup, build, test, lint)
+	@./bootstrap.sh
